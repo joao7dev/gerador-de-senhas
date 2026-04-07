@@ -1,0 +1,258 @@
+ * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #000000;
+            background: linear-gradient(327deg, rgba(0, 0, 0, 1) 0%, rgba(38, 38, 38, 1) 0%, rgba(0, 0, 0, 1) 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+             backdrop-filter: blur(16px) saturate(180%);
+            -webkit-backdrop-filter: blur(16px) saturate(180%);
+            background-color: rgba(35, 36, 37, 0.64);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(157, 255, 0, 0.137);
+            max-width: 500px;
+            width: 100%;
+            transform: translateY(0);
+            transition: all 0.3s ease;
+        }
+
+        .container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        h1 {
+            text-align: center;
+            color: #ffffff;
+            margin-bottom: 30px;
+            font-size: 2.2em;
+            background: #000000;
+            background: linear-gradient(327deg,rgba(0, 0, 0, 1) 0%, rgb(220, 255, 163) 0%, rgba(139, 230, 2, 1) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #b6b6b6;
+            font-weight: 600;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: #000000;
+            background: linear-gradient(327deg,rgba(0, 0, 0, 1) 0%, rgba(247, 247, 247, 1) 0%, #ddf7b6 100%);
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #000000;
+background: linear-gradient(327deg, rgba(0, 0, 0, 1) 0%, rgb(94, 255, 19) 0%, rgba(139, 230, 2, 1) 100%);
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        input[type="range"]::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #000000;
+            background: linear-gradient(327deg, rgba(0, 0, 0, 1) 0%, rgba(247, 247, 247, 1) 0%, rgba(139, 230, 2, 1) 100%);
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .length-display {
+            display: inline-block;
+            background: #000000;
+background: linear-gradient(327deg, rgba(0, 0, 0, 1) 0%, rgba(247, 247, 247, 1) 0%, rgba(139, 230, 2, 1) 100%);
+            color: rgb(0, 0, 0);
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-weight: bold;
+            margin-left: 10px;
+            min-width: 40px;
+            text-align: center;
+        }
+
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            border: 2px solid #6cc55b;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .checkbox-item:hover {
+            border-color: #38f357;
+            background: rgba(102, 126, 234, 0.05);
+        }
+
+        .checkbox-item.checked {
+            background: #000000;
+            background: linear-gradient(327deg, rgba(0, 0, 0, 1) 0%, rgba(247, 247, 247, 1) 0%, rgba(139, 230, 2, 0) 100%);
+            background: rgba(37, 36, 36, 0.1);
+        }
+
+        input[type="checkbox"] {
+            margin-right: 10px;
+            transform: scale(1.2);
+            accent-color: #73ff00;
+        }
+
+        .generate-btn {
+            width: 100%;
+            padding: 15px;
+            background: #000000;
+            background: linear-gradient(327deg, rgb(243, 243, 243) 0%, rgba(247, 247, 247, 1) 0%, rgba(139, 230, 2, 1) 100%);
+            color: rgb(0, 0, 0);
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .generate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 255, 0, 0.3);
+        }
+
+        .generate-btn:active {
+            transform: translateY(0);
+        }
+
+        .password-display {
+            margin-top: 25px;
+            position: relative;
+        }
+
+        #passwordOutput {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #aaff0c  ;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1em;
+            background: #f4f5f5;
+            word-break: break-all;
+            min-height: 50px;
+            outline: none;
+            transition: all 0.3s ease;
+            
+        }
+
+        #passwordOutput:focus {
+            border-color: #88ff00;
+            box-shadow: 0 0 10px rgba(140, 255, 8, 0.2);
+        }
+
+        .copy-btn {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: linear-gradient(135deg, #60ff03, #def7b2);
+            color: rgb(255, 255, 255);
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+        }
+
+        .copy-btn:hover {
+            background: linear-gradient(135deg, #5cfc00, #023812);
+            transform: translateY(-50%) scale(1.05);
+        }
+
+        .strength-indicator {
+            margin-top: 15px;
+            text-align: center;
+            color: #b6b6b6;
+        }
+
+        .strength-bar {
+            height: 8px;
+            background: #ffffff;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .strength-fill {
+            height: 100%;
+            width: 0%;
+            transition: all 0.5s ease;
+            border-radius: 4px;
+        }
+
+        .strength-weak { background: linear-gradient(90deg, #ff4757, #ff6b7a); }
+        .strength-medium { background: linear-gradient(90deg, #ffa726, #ffcc02); }
+        .strength-strong { background: linear-gradient(90deg, #26a69a, #4caf50); }
+        .strength-very-strong { background: linear-gradient(90deg, #4caf50, #2e7d32); }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 25px;
+                margin: 10px;
+            }
+            
+            h1 {
+                font-size: 1.8em;
+            }
+            
+            .checkbox-group {
+                grid-template-columns: 1fr;
+            }
+        }

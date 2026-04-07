@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de senhas seguras</title>
+    <link rel="stylesheet" href="CSS/styles.css">
+</head>
+
+<body>
+   <div class="container">
+        <h1>Gerador de Senhas</h1>
+        
+        <div class="form-group">
+            <label for="length">Comprimento da Senha: <span class="length-display" id="lengthValue">12</span></label>
+            <input type="range" id="length" min="4" max="50" value="12">
+        </div>
+
+        <div class="checkbox-group">
+            <div class="checkbox-item checked" onclick="toggleCheckbox('uppercase')">
+                <input type="checkbox" id="uppercase" checked>
+                <label for="uppercase">Maiúsculas (A-Z)</label>
+            </div>
+            <div class="checkbox-item checked" onclick="toggleCheckbox('lowercase')">
+                <input type="checkbox" id="lowercase" checked>
+                <label for="lowercase">Minúsculas (a-z)</label>
+            </div>
+            <div class="checkbox-item checked" onclick="toggleCheckbox('numbers')">
+                <input type="checkbox" id="numbers" checked>
+                <label for="numbers">Números (0-9)</label>
+            </div>
+            <div class="checkbox-item" onclick="toggleCheckbox('symbols')">
+                <input type="checkbox" id="symbols">
+                <label for="symbols">Símbolos (!@#$%)</label>
+            </div>
+        </div>
+
+        <button class="generate-btn" onclick="generatePassword()">
+            Gerar Senha Segura
+        </button>
+
+        <div class="password-display">
+            <textarea id="passwordOutput" placeholder="Sua senha segura aparecerá aqui..." readonly></textarea>
+            <button class="copy-btn" onclick="copyPassword()" title="Copiar senha">📋</button>
+        </div>
+
+        <div class="strength-indicator">
+            <div class="strength-bar">
+                <div class="strength-fill" id="strengthFill"></div>
+            </div>
+            <div id="strengthText">Clique em "Gerar Senha" para começar</div>
+        </div>
+    </div>
+    <script>
+        
+        const lengthSlider = document.getElementById('length');
+        const lengthValue = document.getElementById('lengthValue');
+        const passwordOutput = document.getElementById('passwordOutput');
+        const strengthFill = document.getElementById('strengthFill');
+        const strengthText = document.getElementById('strengthText');
+        
+        lengthSlider.addEventListener('input', function() {
+            lengthValue.textContent = this.value;
+        });
+
+        function toggleCheckbox(id) {
+            const checkbox = document.getElementById(id);
+            const parent = checkbox.parentElement;
+            
+            checkbox.checked = !checkbox.checked;
+
+            if (checkbox.checked) {
+                parent.classList.add('checked');
+            } else {
+                parent.classList.remove('checked');
+            }
+        }
+
+        function generatePassword() {
+            const length = parseInt(lengthSlider.value);
+            const includeUppercase = document.getElementById('uppercase').checked;
+            const includeLowercase = document.getElementById('lowercase').checked;
+            const includeNumbers = document.getElementById('numbers').checked;  
+            const includeSymbols = document.getElementById('symbols').checked;
+
+            if(!includeUppercase && !includeLowercase && !includeNumbers && !includeSymbols) {
+                alert('Selecione pelo menos uma opção de caracteres!.');
+                return;
+            }
+
+            let charset = '';
+            if (includeUppercase) charset += 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+            if (includeLowercase) charset += 'abcdefghijklmnopqrstuvwxyz';  
+            if (includeNumbers) charset += '0123456789';
+            if (includeSymbols) charset += '!@#$%^&*()_+~`|}{[]:;?><,./-=';
+
+            let password = '';
+
+            // Garantir que pelo menos um caractere de cada tipo selecionado esteja na senha
+            if (includeUppercase) password += 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[Math.floor(Math.random() * 26)];
+            if (includeLowercase) password += 'abcdefghijklmnopqrstuvwxyz'[Math.floor(Math.random() * 26)];
+            if (includeNumbers) password += '0123456789'[Math.floor(Math.random() * 10)];
+            if (includeSymbols) password += '!@#$%^&*()_+~`|}{[]:;?><,./-='[Math.floor(Math.random() * 25)];
+
+            //preencher o restante da senha
+            for (let i = password.length; i < length; i++) {
+                password += charset[Math.floor(Math.random() * charset.length)];
+            }
+
+            // Embaralhar a senha para que os caracteres garantidos não fiquem sempre no início
+            password = password.split('').sort(() => 0.5 - Math.random()).join('');
+
+            passwordOutput.value = password;
+            passwordOutput.classList.add('fade-in');
+
+            setTimeout(() => {
+                passwordOutput.classList.remove('fade-in');
+            }, 500);        
+
+            updateStrengthIndicator(password);
+        }
+
+        function updateStrengthIndicator(password) {
+            let strength = 0;
+            let strengthClass = '';
+            let strengthLabel = '';
+
+            //critérios de força
+            if (password.length >= 8) strength  += 1;
+            if (password.length >= 12) strength  += 1;
+            if (/[a-z]/.test(password)) strength  += 1; 
+            if (/[A-Z]/.test(password)) strength  += 1;
+            if (/[0-9]/.test(password)) strength  += 1;
+            if (/[^A-Za-z0-9]/.test(password)) strength  += 1;
+            if (password.length >= 16) strength  += 1;
+
+            const percentage = Math.min((strength / 7) * 100, 100);
+
+            if (strength <= 2) {
+                strengthClass = 'strength-weak';
+                strengthLabel = 'Força: Fraca';
+            } else if (strength <= 4) {
+                strengthClass = 'strength-medium';
+                strengthLabel = 'Média';
+        } else if (strength <= 5) {
+                strengthClass = 'strength-strong';
+                strengthLabel = 'Forte';
+            } else {
+                strengthClass = 'strength-very-strong';
+                strengthLabel = 'Muito Forte';
+
+            strengthFill.className = `strength-fill ${strengthClass}`;
+            strengthFill.style.width = `${percentage}%`;
+            strengthText.textContent = `Força da Senha: ${strengthLabel}`; 
+    }
+}
+
+function copyPassword() {
+    if (passwordOutput.value) {
+        passwordOutput.select();
+        document.execCommand('copy');
+        
+        const copyBtn = document.querySelector('.copy-btn');
+        const originalTitle = copyBtn.textContent;
+        copyBtn.textContent = '✔️';
+
+        setTimeout(() => {
+            copyBtn.textContent = originalText;
+        }, 1500);
+    } else {
+        alert('Gere uma senha primeiro!');
+    }
+}   
+
+// Gerar uma senha ao carregar a Página
+generatePassword();
+    </script>
+</body>
+</html>
